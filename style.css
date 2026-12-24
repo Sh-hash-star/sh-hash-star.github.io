@@ -1,0 +1,148 @@
+:root, [data-theme="night"] {
+  --bg: #14101F;      /* page background */
+  --panel: #1D1830;   /* cards */
+  --ink: #EFE7D6;     /* main text */
+  --sub: #B9B0C9;     /* softer text */
+  --gold: #D4AF5A;    /* borders, links, buttons */
+  --heading: #D4AF5A; /* section titles */
+  --teal: #1F5C5A;    /* the SA circle */
+  --rule: #3A3254;    /* thin lines */
+  --cat: #07050E;     /* the cats */
+}
+
+[data-theme="day"] {
+  --bg: #F3EBDD;
+  --panel: #FBF6EA;
+  --ink: #2A1A1F;
+  --sub: #5C4A50;
+  --gold: #8A6A1F;
+  --heading: #7A5A12;
+  --teal: #1F4D47;
+  --rule: #D8CAB0;
+  --cat: #2A1A1F;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.page { max-width: 820px; margin: 0 auto; padding: 20px 22px 40px; }
+p { margin: 0; }
+a { color: var(--gold); }
+
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+.logo { font-family: 'Pinyon Script', cursive; font-size: 32px; color: var(--heading); text-decoration: none; }
+
+.top nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 15px; }
+.top nav a { color: var(--sub); text-decoration: none; border-bottom: 1px solid transparent; }
+.top nav a:hover, .top nav a:focus-visible { color: var(--gold); border-bottom-color: var(--gold); outline: none; }
+
+#theme-toggle {
+  display: inline-flex; gap: 2px; padding: 2px;
+  border: 1.5px solid #D4AF5A; border-radius: 16px;
+  background: #14101F; cursor: pointer; font: inherit;
+}
+#theme-toggle span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 14px; font-weight: 600;
+  padding: 1px 12px; border-radius: 12px; color: #D4AF5A;
+}
+[data-theme="night"] #theme-toggle .nox,
+[data-theme="day"] #theme-toggle .lumos { background: #D4AF5A; color: #14101F; }
+
+#about { padding-top: 46px; }   /* room for the cat later */
+
+.card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--gold);
+  padding: 20px 22px;
+}
+
+.hero { display: flex; align-items: center; gap: 20px; }
+
+.seal {
+  flex: none; width: 74px; height: 74px; border-radius: 50%;
+  background: var(--teal); border: 2px solid var(--gold);
+  color: #D4AF5A; font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+
+h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; font-weight: 600; line-height: 1.1; margin: 0; }
+.intro { color: var(--sub); margin-top: 6px; }
+.label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; color: var(--heading); margin-top: 12px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; }
+.pills li { border: 1px solid var(--gold); color: var(--gold); border-radius: 12px; padding: 0 10px; font-size: 14px; }
+
+
+h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px; font-weight: 600; color: var(--heading);
+  display: flex; align-items: center; gap: 12px;
+  margin: 34px 0 14px;
+}
+h2::before, h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+h2 span { font-size: 14px; }
+
+.item {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+.item h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0; }
+.item p + p { margin-top: 4px; }
+.meta { color: var(--sub); font-style: italic; font-size: 14px; }
+
+.project h3 { display: flex; align-items: center; gap: 10px; }
+.project h3::before { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex: none; }
+
+.contact-card { margin-top: 34px; }
+.email a { color: var(--gold); font-weight: 500; text-decoration: none; }
+
+.contact-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn { display: inline-block; font-size: 14px; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 6px 16px; text-decoration: none; }
+.btn:hover, .btn:focus-visible { background: rgba(212, 175, 90, 0.14); outline: none; }
+
+.uplink { font-size: 14px; color: var(--gold); text-underline-offset: 4px; }
+
+footer { margin-top: 18px; text-align: center; color: var(--sub); font-style: italic; font-size: 14px; }
+
+
+@media (max-width: 560px) {
+  .hero { flex-direction: column; align-items: flex-start; }
+  h1 { font-size: 32px; }
+}
+
+.cat { position: absolute; fill: var(--cat); stroke: var(--rule); stroke-width: 1; }
+.cat .tail { fill: none; stroke: var(--cat); stroke-linecap: round; }
+.cat .eye { fill: #D4AF5A; stroke: none; }
+.cat .closed-eye { fill: none; stroke: #D4AF5A; stroke-width: 1.2; }
+
+.cat-top { right: 28px; top: -56px; width: 54px; }
+.cat-top .tail { stroke-width: 5; }
+.cat-contact { left: 28px; top: -34px; width: 68px; }
+.cat-contact .tail { stroke-width: 4; }
+
+[data-theme="night"] .eyes-open { display: none; }    /* Nox: eyes closed */
+[data-theme="day"] .eyes-closed { display: none; }    /* Lumos: eyes open */
+
+@media (prefers-reduced-motion: no-preference) {
+  .blink { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+}
